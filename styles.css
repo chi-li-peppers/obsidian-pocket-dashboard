@@ -1,0 +1,1288 @@
+/* ==========================================================================
+   Mobile Dashboard — Mobile-First iOS-Polished Styles (prefix: omd-)
+   Uses strictly Obsidian native CSS variables for light/dark theme harmony.
+   ========================================================================== */
+
+.view-content.omd-view-content {
+  padding: 0;
+  overflow: hidden;
+  background-color: var(--background-primary);
+  color: var(--text-normal);
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.omd-dashboard-root {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.omd-dashboard-scroll {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  padding: 16px 16px calc(96px + env(safe-area-inset-bottom, 0px)) 16px;
+}
+
+/* On Obsidian iOS, .view-content already sits above .mobile-navbar */
+.omd-view-content.is-mobile .omd-dashboard-scroll {
+  padding-bottom: 88px;
+}
+
+.omd-dashboard-inner {
+  width: 100%;
+  max-width: 760px;
+  margin: 0 auto;
+}
+
+/* Global tactile touchable behavior */
+.omd-touchable {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  cursor: pointer;
+  transition: transform 0.1s ease, background-color 0.15s ease, opacity 0.15s ease;
+}
+
+.omd-touchable:active {
+  transform: scale(0.97);
+}
+
+/* Reset Obsidian Mobile <button> height/nowrap/shadow overrides */
+.omd-dashboard-root button.omd-task-content,
+.omd-dashboard-root button.omd-recent-card,
+.omd-dashboard-root button.omd-bento-tile,
+.omd-dashboard-root button.omd-dock-btn,
+.omd-dashboard-root button.omd-capture-send,
+.omd-dashboard-root button.omd-capture-mode-pill,
+.omd-sheet button.omd-editor-info,
+.omd-sheet button.omd-capture-mode-pill,
+.omd-sheet button.omd-primary-btn,
+.omd-sheet button.omd-secondary-btn {
+  height: auto;
+  white-space: normal;
+  box-shadow: none;
+}
+
+/* ==========================================================================
+   Header
+   ========================================================================== */
+
+.omd-header {
+  margin-bottom: 18px;
+  padding: 4px 2px 0;
+}
+
+.omd-header-date {
+  font-size: var(--font-ui-smaller, 12px);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  margin-bottom: 4px;
+}
+
+.omd-header-greeting {
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-normal);
+}
+
+/* ==========================================================================
+   Widgets Stack & Section Headers
+   ========================================================================== */
+
+.omd-widgets-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.omd-widget-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.omd-widget-header {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 0 2px;
+}
+
+.omd-widget-header-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--text-muted);
+}
+
+.omd-widget-header-icon svg {
+  width: 15px;
+  height: 15px;
+}
+
+.omd-widget-header-title {
+  margin: 0;
+  font-size: var(--font-ui-small, 13px);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--text-muted);
+}
+
+.omd-empty-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 20px 16px;
+  border-radius: var(--radius-l, 14px);
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  color: var(--text-muted);
+  font-size: var(--font-ui-small, 13px);
+  text-align: center;
+}
+
+.omd-empty-icon {
+  display: inline-flex;
+  color: var(--interactive-accent);
+}
+
+/* ==========================================================================
+   Widget 1: Quick Capture
+   ========================================================================== */
+
+.omd-capture-card {
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-l, 16px);
+  padding: 10px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.omd-capture-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.omd-capture-card input.omd-capture-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: none;
+  box-shadow: none;
+  background: var(--background-primary);
+  border-radius: var(--radius-m, 10px);
+  font-size: 16px; /* Prevents iOS auto-zoom */
+  color: var(--text-normal);
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.omd-capture-card input.omd-capture-input:focus {
+  outline: 2px solid var(--interactive-accent);
+  outline-offset: -1px;
+}
+
+.omd-dashboard-root button.omd-capture-send {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 50%;
+  border: none;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--background-modifier-hover);
+  color: var(--text-muted);
+}
+
+.omd-dashboard-root button.omd-capture-send.has-value {
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+}
+
+.omd-dashboard-root button.omd-capture-send.is-sending {
+  opacity: 0.6;
+}
+
+.omd-capture-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.omd-capture-target {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: var(--font-ui-smaller, 12px);
+  color: var(--text-muted);
+  padding-left: 2px;
+}
+
+.omd-capture-target-icon {
+  display: inline-flex;
+}
+
+.omd-capture-target-icon svg {
+  width: 13px;
+  height: 13px;
+}
+
+.omd-capture-modes {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.omd-dashboard-root button.omd-capture-mode-pill,
+.omd-sheet button.omd-capture-mode-pill {
+  min-width: 44px;
+  min-height: 44px;
+  padding: 6px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--background-modifier-border);
+  background: var(--background-primary);
+  color: var(--text-muted);
+  font-size: var(--font-ui-smaller, 12px);
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+
+.omd-dashboard-root button.omd-capture-mode-pill.is-active,
+.omd-sheet button.omd-capture-mode-pill.is-active {
+  background: var(--interactive-accent);
+  border-color: var(--interactive-accent);
+  color: var(--text-on-accent);
+}
+
+.omd-capture-mode-icon {
+  display: inline-flex;
+}
+
+.omd-capture-mode-icon svg {
+  width: 13px;
+  height: 13px;
+}
+
+/* ==========================================================================
+   Widget 2: Bento Quick Launch
+   ========================================================================== */
+
+.omd-bento-grid {
+  display: grid;
+  gap: 10px;
+}
+
+.omd-bento-cols-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.omd-bento-cols-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.omd-dashboard-root button.omd-bento-tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  min-height: 88px;
+  padding: 14px;
+  border-radius: var(--radius-l, 16px);
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  text-align: left;
+  color: var(--text-normal);
+}
+
+.omd-bento-tile-top {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.omd-bento-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-m, 10px);
+  background: var(--background-primary);
+  color: var(--interactive-accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.omd-bento-icon svg {
+  width: 18px;
+  height: 18px;
+}
+
+.omd-bento-badge {
+  font-size: var(--font-ui-smaller, 12px);
+  font-weight: 600;
+  color: var(--text-muted);
+  background: var(--background-primary);
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.omd-bento-title {
+  font-size: var(--font-ui-medium, 14px);
+  font-weight: 600;
+  line-height: 1.25;
+  color: var(--text-normal);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100%;
+}
+
+/* ==========================================================================
+   Widget 3: Continue Writing (Horizontal Snap Carousel)
+   ========================================================================== */
+
+.omd-carousel {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 16px;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  margin: 0 -16px;
+  padding: 2px 16px 6px;
+}
+
+.omd-carousel::-webkit-scrollbar {
+  display: none;
+}
+
+.omd-dashboard-root button.omd-recent-card {
+  flex: 0 0 220px;
+  width: 220px;
+  min-height: 112px;
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 8px;
+  padding: 13px 14px;
+  border-radius: var(--radius-l, 16px);
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  text-align: left;
+  color: var(--text-normal);
+}
+
+.omd-recent-card-head {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.omd-recent-card-icon {
+  flex: 0 0 auto;
+  display: inline-flex;
+  color: var(--interactive-accent);
+}
+
+.omd-recent-card-icon svg {
+  width: 15px;
+  height: 15px;
+}
+
+.omd-recent-card-title {
+  font-size: var(--font-ui-medium, 14px);
+  font-weight: 600;
+  color: var(--text-normal);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.omd-recent-card-preview {
+  font-size: var(--font-ui-smaller, 12px);
+  line-height: 1.4;
+  color: var(--text-muted);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 2.8em;
+}
+
+.omd-recent-card-preview.is-empty {
+  font-style: italic;
+  opacity: 0.7;
+}
+
+.omd-recent-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 11px;
+  color: var(--text-faint);
+}
+
+.omd-recent-card-folder {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 100px;
+}
+
+/* ==========================================================================
+   Widget 4: Interactive Tasks
+   ========================================================================== */
+
+.omd-tasks-list {
+  display: flex;
+  flex-direction: column;
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-l, 16px);
+  overflow: hidden;
+}
+
+.omd-task-row {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  border-bottom: 1px solid var(--background-modifier-border);
+  transition: opacity 0.24s ease, transform 0.24s ease, max-height 0.24s ease;
+  max-height: 160px;
+  overflow: hidden;
+}
+
+.omd-task-row:last-child {
+  border-bottom: none;
+}
+
+.omd-task-row.is-completing {
+  opacity: 0;
+  transform: translateX(14px);
+  max-height: 0;
+  border-bottom-color: transparent;
+}
+
+.omd-dashboard-root button.omd-task-checkbox {
+  flex: 0 0 48px;
+  width: 48px;
+  height: 48px;
+  min-width: 44px;
+  min-height: 44px;
+  border: none;
+  background: transparent;
+  box-shadow: none;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.omd-task-circle {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: transparent;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.omd-task-circle svg {
+  width: 13px;
+  height: 13px;
+  stroke-width: 3;
+}
+
+.omd-task-row.is-completing .omd-task-circle {
+  background: var(--interactive-accent);
+  border-color: var(--interactive-accent);
+  color: var(--text-on-accent);
+}
+
+.omd-dashboard-root button.omd-task-content {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 44px;
+  padding: 10px 14px 10px 2px;
+  border: none;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  text-align: left;
+  color: var(--text-normal);
+}
+
+.omd-task-text {
+  font-size: var(--font-ui-medium, 14px);
+  line-height: 1.35;
+  color: var(--text-normal);
+  word-break: break-word;
+}
+
+.omd-task-source {
+  font-size: 11px;
+  color: var(--text-faint);
+}
+
+/* ==========================================================================
+   Widget 5: Activity Mini-Heatmap
+   ========================================================================== */
+
+.omd-heatmap-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 16px;
+  border-radius: var(--radius-l, 16px);
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+}
+
+.omd-heatmap-stats {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.omd-heatmap-streak {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.omd-heatmap-streak-num {
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  color: var(--interactive-accent);
+}
+
+.omd-heatmap-streak-unit {
+  font-size: var(--font-ui-small, 13px);
+  font-weight: 600;
+  color: var(--text-normal);
+}
+
+.omd-heatmap-sub {
+  font-size: var(--font-ui-smaller, 12px);
+  color: var(--text-muted);
+}
+
+.omd-heatmap-svg-wrap {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+}
+
+.omd-heatmap-svg {
+  display: block;
+}
+
+.omd-heatmap-cell {
+  transition: opacity 0.15s ease;
+}
+
+.omd-heat-lvl-0 {
+  fill: var(--background-modifier-border);
+  opacity: 0.55;
+}
+
+.omd-heat-lvl-1 {
+  fill: var(--interactive-accent);
+  opacity: 0.28;
+}
+
+.omd-heat-lvl-2 {
+  fill: var(--interactive-accent);
+  opacity: 0.52;
+}
+
+.omd-heat-lvl-3 {
+  fill: var(--interactive-accent);
+  opacity: 0.76;
+}
+
+.omd-heat-lvl-4 {
+  fill: var(--interactive-accent);
+  opacity: 1;
+}
+
+/* ==========================================================================
+   Thumb-Zone Bottom Dock (iOS-first with backdrop blur)
+   ========================================================================== */
+
+.omd-thumb-dock {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 20;
+  padding: 8px 12px calc(10px + env(safe-area-inset-bottom, 0px)) 12px;
+  background: var(--background-primary);
+  background: color-mix(in srgb, var(--background-primary) 78%, transparent);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-top: 1px solid var(--background-modifier-border);
+}
+
+/* Avoid double safe-area spacing inside Obsidian iOS .view-content */
+.omd-view-content.is-mobile .omd-thumb-dock {
+  padding: 8px 12px 10px 12px;
+}
+
+.omd-thumb-dock-inner {
+  max-width: 520px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.omd-dashboard-root button.omd-dock-btn {
+  min-width: 44px;
+  min-height: 48px;
+  padding: 6px 4px;
+  border: none;
+  border-radius: var(--radius-m, 12px);
+  background: transparent;
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+}
+
+.omd-dashboard-root button.omd-dock-btn.is-accent {
+  color: var(--interactive-accent);
+}
+
+.omd-dock-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.omd-dock-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.omd-dock-label {
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.1;
+}
+
+/* ==========================================================================
+   Native iOS Bottom Sheet & Desktop Floating Modal Adaptation
+   ========================================================================== */
+
+body.omd-sheet-body-lock {
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+.omd-sheet-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--layer-modal, 60);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: var(--omd-keyboard-offset, 0px);
+  background: rgba(0, 0, 0, 0.36);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  opacity: 0;
+  transition: opacity 0.22s ease;
+}
+
+.omd-sheet-overlay.is-open {
+  opacity: 1;
+}
+
+.omd-sheet-overlay.is-desktop {
+  align-items: center;
+  padding: 24px;
+}
+
+.omd-sheet {
+  width: 100%;
+  max-height: var(--omd-sheet-max-h, min(86vh, 86dvh));
+  display: flex;
+  flex-direction: column;
+  background: var(--background-primary);
+  border-top-left-radius: 20px;
+  border-top-right-radius: 20px;
+  border-top: 1px solid var(--background-modifier-border);
+  box-shadow: var(--shadow-l, 0 -8px 32px rgba(0, 0, 0, 0.22));
+  transform: translateY(100%);
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+  overflow: hidden;
+}
+
+.omd-sheet.is-dragging {
+  transition: none;
+}
+
+.omd-sheet-overlay.is-open .omd-sheet {
+  transform: translateY(0);
+}
+
+.omd-sheet-overlay.is-desktop .omd-sheet {
+  max-width: 540px;
+  max-height: 82vh;
+  border-radius: var(--radius-l, 16px);
+  border: 1px solid var(--background-modifier-border);
+  transform: translateY(16px) scale(0.98);
+}
+
+.omd-sheet-overlay.is-desktop.is-open .omd-sheet {
+  transform: translateY(0) scale(1);
+}
+
+.omd-sheet-handle-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 10px 0 4px;
+  touch-action: none;
+}
+
+.omd-sheet-overlay.is-desktop .omd-sheet-handle-wrap {
+  display: none;
+}
+
+.omd-sheet-handle {
+  width: 38px;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--background-modifier-border-hover, var(--background-modifier-border));
+}
+
+.omd-sheet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 16px 12px;
+  border-bottom: 1px solid var(--background-modifier-border);
+  touch-action: none;
+}
+
+.omd-sheet-title-col {
+  min-width: 0;
+}
+
+.omd-sheet-title {
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--text-normal);
+}
+
+.omd-sheet-subtitle {
+  font-size: var(--font-ui-smaller, 12px);
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.omd-sheet button.omd-sheet-close {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 50%;
+  border: none;
+  background: var(--background-secondary);
+  box-shadow: none;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.omd-sheet-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  padding: 14px 16px calc(20px + var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px))) 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.omd-sheet-section-label {
+  font-size: var(--font-ui-smaller, 12px);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  padding: 4px 2px 0;
+}
+
+/* Quick Capture Sheet controls */
+.omd-sheet textarea.omd-sheet-textarea {
+  width: 100%;
+  min-height: 88px;
+  padding: 12px;
+  border-radius: var(--radius-m, 12px);
+  border: 1px solid var(--background-modifier-border);
+  background: var(--background-secondary);
+  color: var(--text-normal);
+  font-size: 16px;
+  resize: vertical;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.omd-sheet-capture-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.omd-sheet button.omd-primary-btn {
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: var(--radius-m, 12px);
+  border: none;
+  background: var(--interactive-accent);
+  color: var(--text-on-accent);
+  font-size: var(--font-ui-medium, 14px);
+  font-weight: 600;
+}
+
+.omd-sheet button.omd-secondary-btn {
+  min-height: 44px;
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: var(--radius-m, 12px);
+  border: 1px dashed var(--background-modifier-border);
+  background: var(--background-primary);
+  color: var(--text-normal);
+  font-size: var(--font-ui-small, 13px);
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+}
+
+.omd-btn-icon {
+  display: inline-flex;
+}
+
+/* ==========================================================================
+   Dashboard Editor Sheet Controls
+   ========================================================================== */
+
+.omd-editor-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.omd-editor-card {
+  background: var(--background-secondary);
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m, 14px);
+  overflow: hidden;
+}
+
+.omd-editor-card.is-disabled .omd-editor-title,
+.omd-editor-card.is-disabled .omd-editor-icon {
+  opacity: 0.5;
+}
+
+.omd-editor-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding: 6px 8px;
+}
+
+.omd-sheet button.omd-editor-info {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 44px;
+  padding: 4px 6px;
+  border: none;
+  background: transparent;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+}
+
+.omd-editor-icon {
+  flex: 0 0 auto;
+  width: 32px;
+  height: 32px;
+  border-radius: var(--radius-s, 8px);
+  background: var(--background-primary);
+  color: var(--interactive-accent);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.omd-editor-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.omd-editor-text {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.omd-editor-title {
+  font-size: var(--font-ui-medium, 14px);
+  font-weight: 600;
+  color: var(--text-normal);
+}
+
+.omd-editor-desc {
+  font-size: 11px;
+  color: var(--text-muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.omd-editor-chevron {
+  flex: 0 0 auto;
+  display: inline-flex;
+  color: var(--text-faint);
+  transition: transform 0.2s ease;
+}
+
+.omd-editor-chevron.is-open {
+  transform: rotate(180deg);
+}
+
+.omd-editor-actions {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.omd-sheet button.omd-icon-btn {
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-s, 8px);
+  background: transparent;
+  box-shadow: none;
+  color: var(--text-muted);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.omd-sheet button.omd-icon-btn:disabled {
+  opacity: 0.28;
+  pointer-events: none;
+}
+
+.omd-sheet button.omd-icon-btn-danger {
+  color: var(--text-error);
+}
+
+/* iOS-style Toggle Switch (with expanded 44px touch hit-area) */
+.omd-sheet button.omd-ios-switch {
+  position: relative;
+  width: 50px;
+  height: 30px;
+  min-width: 50px;
+  min-height: 30px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: var(--background-modifier-border-hover, var(--background-modifier-border));
+  box-shadow: none;
+  transition: background-color 0.2s ease;
+  margin-left: 4px;
+}
+
+.omd-sheet button.omd-ios-switch::before {
+  content: "";
+  position: absolute;
+  inset: -7px -4px;
+}
+
+.omd-sheet button.omd-ios-switch.is-on {
+  background: var(--interactive-accent);
+}
+
+.omd-ios-switch-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.omd-sheet button.omd-ios-switch.is-on .omd-ios-switch-thumb {
+  transform: translateX(20px);
+}
+
+/* Widget config accordion panel */
+.omd-editor-panel {
+  border-top: 1px solid var(--background-modifier-border);
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--background-primary-alt, var(--background-primary));
+}
+
+.omd-editor-general {
+  padding: 4px 12px;
+}
+
+.omd-general-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 46px;
+  border-bottom: 1px solid var(--background-modifier-border);
+}
+
+.omd-general-row:last-child {
+  border-bottom: none;
+}
+
+.omd-general-label {
+  font-size: var(--font-ui-medium, 14px);
+  color: var(--text-normal);
+}
+
+.omd-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.omd-field-label {
+  font-size: var(--font-ui-smaller, 12px);
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.omd-sheet input.omd-field-input,
+.omd-sheet select.omd-field-select {
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 10px;
+  border-radius: var(--radius-s, 8px);
+  border: 1px solid var(--background-modifier-border);
+  background: var(--background-secondary);
+  color: var(--text-normal);
+  font-size: 16px;
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.omd-tile-editor-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.omd-tile-editor-item {
+  border: 1px solid var(--background-modifier-border);
+  border-radius: var(--radius-m, 10px);
+  padding: 10px;
+  background: var(--background-secondary);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.omd-tile-editor-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.omd-tile-editor-name {
+  font-size: var(--font-ui-small, 13px);
+  font-weight: 600;
+  color: var(--text-normal);
+}
+
+.omd-tile-editor-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.omd-editor-hint {
+  font-size: var(--font-ui-smaller, 12px);
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   Hover States (pointer devices only)
+   ========================================================================== */
+
+@media (hover: hover) {
+  .omd-dashboard-root button.omd-bento-tile:hover {
+    background: var(--background-secondary-alt, var(--background-modifier-hover));
+  }
+
+  .omd-dashboard-root button.omd-dock-btn:hover {
+    background: var(--background-modifier-hover);
+    color: var(--text-normal);
+  }
+}
+
+/* ==========================================================================
+   Narrow Mobile Screens (iPhone SE / 375px)
+   ========================================================================== */
+
+@media (max-width: 480px) {
+  .omd-tile-editor-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .omd-editor-row {
+    flex-wrap: wrap;
+    padding: 8px;
+  }
+
+  .omd-sheet button.omd-editor-info {
+    flex: 1 1 100%;
+  }
+
+  .omd-editor-actions {
+    width: 100%;
+    justify-content: flex-end;
+    padding-top: 2px;
+  }
+}
+
+/* ==========================================================================
+   Desktop Adaptation (min-width: 768px)
+   ========================================================================== */
+
+@media (min-width: 768px) {
+  .omd-dashboard-scroll {
+    padding: 28px 32px 108px 32px;
+  }
+
+  .omd-header-greeting {
+    font-size: 30px;
+  }
+
+  .omd-bento-cols-2,
+  .omd-bento-cols-3 {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .omd-carousel {
+    margin: 0;
+    padding: 2px 0 6px;
+    scroll-padding-inline: 0;
+  }
+
+  .omd-dashboard-root button.omd-recent-card {
+    flex: 0 0 240px;
+    width: 240px;
+  }
+
+  /* Sleek floating dock pill on desktop */
+  .omd-thumb-dock {
+    left: 50%;
+    right: auto;
+    bottom: 18px;
+    transform: translateX(-50%);
+    padding: 6px 10px;
+    border-radius: 18px;
+    border: 1px solid var(--background-modifier-border);
+    box-shadow: var(--shadow-s, 0 8px 24px rgba(0, 0, 0, 0.14));
+    width: auto;
+    min-width: 360px;
+  }
+}
+
+/* ==========================================================================
+   Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  .omd-touchable,
+  .omd-task-row,
+  .omd-task-circle,
+  .omd-heatmap-cell,
+  .omd-sheet-overlay,
+  .omd-sheet,
+  .omd-editor-chevron,
+  .omd-sheet button.omd-ios-switch,
+  .omd-ios-switch-thumb {
+    transition: none;
+  }
+
+  .omd-touchable:active {
+    transform: none;
+  }
+}

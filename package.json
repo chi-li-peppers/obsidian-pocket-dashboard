@@ -1,0 +1,29 @@
+{
+  "name": "obsidian-mobile-dashboard",
+  "version": "1.0.0",
+  "description": "Fast, local-first, iOS-polished mobile dashboard plugin for Obsidian.",
+  "main": "main.js",
+  "scripts": {
+    "dev": "node esbuild.config.mjs",
+    "build": "tsc --noEmit -skipLibCheck && node esbuild.config.mjs production",
+    "typecheck": "tsc --noEmit",
+    "test": "node tests/run.mjs",
+    "version": "node version-bump.mjs && git add manifest.json versions.json"
+  },
+  "keywords": [
+    "obsidian",
+    "obsidian-plugin",
+    "dashboard",
+    "mobile",
+    "ios",
+    "widgets"
+  ],
+  "author": "chi-li-peppers",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "esbuild": "^0.25.0",
+    "obsidian": "1.16.0",
+    "typescript": "^5.8.0"
+  }
+}
