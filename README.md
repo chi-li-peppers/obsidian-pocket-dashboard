@@ -1,4 +1,4 @@
-# Mobile Dashboard for Obsidian
+# Pocket Dashboard for Obsidian
 
 Fast, local-first, iOS-polished mobile dashboard plugin for Obsidian with modular widgets, thumb-zone dock, and a native Bottom Sheet editor.
 

@@ -67,4 +67,4 @@ export interface DashboardSettings {
   widgets: WidgetInstanceState[];
 }
 
-export const VIEW_TYPE_DASHBOARD = "mobile-dashboard-view";
+export const VIEW_TYPE_DASHBOARD = "pocket-dashboard-view";

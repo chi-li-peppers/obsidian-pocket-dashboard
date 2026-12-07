@@ -1,5 +1,5 @@
 {
-  "name": "obsidian-mobile-dashboard",
+  "name": "obsidian-pocket-dashboard",
   "version": "1.0.0",
   "description": "Fast, local-first, iOS-polished mobile dashboard plugin for Obsidian.",
   "main": "main.js",

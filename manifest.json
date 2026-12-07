@@ -1,6 +1,6 @@
 {
-  "id": "mobile-dashboard",
-  "name": "Mobile Dashboard",
+  "id": "pocket-dashboard",
+  "name": "Pocket Dashboard",
   "version": "1.0.0",
   "minAppVersion": "1.5.7",
   "description": "Fast, local-first, iOS-polished mobile dashboard with modular widgets, thumb-zone dock, and Bottom Sheet editor.",
