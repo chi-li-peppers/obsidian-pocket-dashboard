@@ -64,6 +64,17 @@ export function normalizeMarkdownPath(rawPath: string): string {
   return normalized.endsWith(".md") ? normalized : `${normalized}.md`;
 }
 
+interface MomentInstance {
+  format(pattern: string): string;
+}
+
+type MomentFactory = (input: Date) => MomentInstance;
+
+function formatWithMoment(date: Date, pattern: string): string {
+  const factory = moment as unknown as MomentFactory;
+  return factory(date).format(pattern);
+}
+
 export function resolveDailyNotePath(
   app: App,
   fallbackFolder: string,
@@ -74,7 +85,7 @@ export function resolveDailyNotePath(
   const folder = (options?.folder ?? fallbackFolder ?? "").trim();
   const format =
     (options?.format ?? fallbackFormat ?? "YYYY-MM-DD").trim() || "YYYY-MM-DD";
-  const fileName = moment(date).format(format);
+  const fileName = formatWithMoment(date, format);
   const fullPath = folder ? `${folder}/${fileName}` : fileName;
 
   return normalizeMarkdownPath(fullPath);

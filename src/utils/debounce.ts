@@ -8,15 +8,15 @@ export function createDebounce<TArgs extends unknown[]>(
   fn: (...args: TArgs) => void,
   waitMs: number,
 ): DebouncedFn<TArgs> {
-  let timer: ReturnType<typeof setTimeout> | null = null;
+  let timer: number | null = null;
   let pendingArgs: TArgs | null = null;
 
   const debounced = (...args: TArgs): void => {
     pendingArgs = args;
     if (timer !== null) {
-      clearTimeout(timer);
+      window.clearTimeout(timer);
     }
-    timer = setTimeout(() => {
+    timer = window.setTimeout(() => {
       timer = null;
       const argsToRun = pendingArgs;
       pendingArgs = null;
@@ -28,7 +28,7 @@ export function createDebounce<TArgs extends unknown[]>(
 
   debounced.cancel = (): void => {
     if (timer !== null) {
-      clearTimeout(timer);
+      window.clearTimeout(timer);
       timer = null;
     }
     pendingArgs = null;
@@ -36,7 +36,7 @@ export function createDebounce<TArgs extends unknown[]>(
 
   debounced.flush = (): void => {
     if (timer !== null) {
-      clearTimeout(timer);
+      window.clearTimeout(timer);
       timer = null;
     }
     const argsToRun = pendingArgs;

@@ -4,7 +4,7 @@ export class WidgetRegistry {
   private readonly widgets = new Map<string, DashboardWidget<unknown>>();
 
   register<TConfig>(widget: DashboardWidget<TConfig>): void {
-    this.widgets.set(widget.id, widget as DashboardWidget<unknown>);
+    this.widgets.set(widget.id, widget);
   }
 
   get(id: string): DashboardWidget<unknown> | undefined {

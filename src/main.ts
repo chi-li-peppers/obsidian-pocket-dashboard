@@ -171,7 +171,7 @@ export default class MobileDashboardPlugin extends Plugin {
     try {
       const existing = this.app.workspace.getLeavesOfType(VIEW_TYPE_DASHBOARD);
       if (existing.length > 0) {
-        this.app.workspace.revealLeaf(existing[0]);
+        await this.app.workspace.revealLeaf(existing[0]);
         return;
       }
 
@@ -195,7 +195,7 @@ export default class MobileDashboardPlugin extends Plugin {
         type: VIEW_TYPE_DASHBOARD,
         active: true,
       });
-      this.app.workspace.revealLeaf(leaf);
+      await this.app.workspace.revealLeaf(leaf);
     } finally {
       this.activatingDashboard = false;
     }
@@ -256,7 +256,7 @@ export default class MobileDashboardPlugin extends Plugin {
 
     const existing = this.app.workspace.getLeavesOfType(VIEW_TYPE_DASHBOARD);
     if (existing.length > 0 && existing[0] !== leaf) {
-      this.app.workspace.revealLeaf(existing[0]);
+      void this.app.workspace.revealLeaf(existing[0]);
       return;
     }
 
