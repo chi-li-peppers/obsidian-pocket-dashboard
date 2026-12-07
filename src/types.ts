@@ -63,6 +63,7 @@ export interface DashboardSettings {
   openOnStartup: boolean;
   replaceNewTab: boolean;
   showGreeting: boolean;
+  showBottomDock: boolean;
   greetingName: string;
   widgets: WidgetInstanceState[];
 }

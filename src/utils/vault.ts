@@ -1,4 +1,5 @@
 import { App, TFile, TFolder, moment, normalizePath } from "obsidian";
+import { getLocalDateKey } from "./time";
 
 interface DailyNotesOptions {
   folder?: string;
@@ -296,4 +297,34 @@ export function isPathInFolders(filePath: string, folders: string[]): boolean {
     }
   }
   return false;
+}
+
+/**
+ * Computes consecutive active days (mtime-only for iCloud safety) ending today or yesterday.
+ */
+export function computeCurrentStreak(app: App, lookbackDays = 60): number {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  const windowStart = new Date(today);
+  windowStart.setDate(windowStart.getDate() - (lookbackDays - 1));
+  const windowStartMs = windowStart.getTime();
+
+  const activeDays = new Set<string>();
+  for (const file of app.vault.getMarkdownFiles()) {
+    if (file.stat.mtime >= windowStartMs) {
+      activeDays.add(getLocalDateKey(new Date(file.stat.mtime)));
+    }
+  }
+
+  let streak = 0;
+  const cursor = new Date(today);
+  if (!activeDays.has(getLocalDateKey(cursor))) {
+    cursor.setDate(cursor.getDate() - 1);
+  }
+  while (activeDays.has(getLocalDateKey(cursor))) {
+    streak++;
+    cursor.setDate(cursor.getDate() - 1);
+  }
+  return streak;
 }

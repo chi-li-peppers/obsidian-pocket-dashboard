@@ -153,12 +153,17 @@ function sanitizeWidgetConfig(
   }
 }
 
+const DEFAULT_DISABLED_WIDGETS = new Set<string>([
+  "quick-capture",
+  "activity-heatmap",
+]);
+
 export function buildDefaultSettings(
   registry: WidgetRegistry,
 ): DashboardSettings {
   const widgets: WidgetInstanceState[] = registry.getAll().map((widget) => ({
     id: widget.id,
-    enabled: true,
+    enabled: !DEFAULT_DISABLED_WIDGETS.has(widget.id),
     config: widget.getDefaultConfig() as Record<string, unknown>,
   }));
 
@@ -166,6 +171,7 @@ export function buildDefaultSettings(
     openOnStartup: false,
     replaceNewTab: false,
     showGreeting: true,
+    showBottomDock: false,
     greetingName: "",
     widgets,
   };
@@ -182,6 +188,7 @@ export function mergeSettings(
     openOnStartup: asBoolean(saved.openOnStartup, defaults.openOnStartup),
     replaceNewTab: asBoolean(saved.replaceNewTab, defaults.replaceNewTab),
     showGreeting: asBoolean(saved.showGreeting, defaults.showGreeting),
+    showBottomDock: asBoolean(saved.showBottomDock, defaults.showBottomDock),
     greetingName: asString(saved.greetingName, defaults.greetingName),
     widgets: [],
   };
@@ -280,6 +287,19 @@ export class DashboardSettingTab extends PluginSettingTab {
           .setValue(this.plugin.settings.showGreeting)
           .onChange((value) => {
             this.plugin.settings.showGreeting = value;
+            this.plugin.requestSaveSettings();
+            this.plugin.refreshDashboardViews(true);
+          }),
+      );
+
+    new Setting(containerEl)
+      .setName(t("settingShowBottomDock"))
+      .setDesc(t("settingShowBottomDockDesc"))
+      .addToggle((toggle) =>
+        toggle
+          .setValue(this.plugin.settings.showBottomDock)
+          .onChange((value) => {
+            this.plugin.settings.showBottomDock = value;
             this.plugin.requestSaveSettings();
             this.plugin.refreshDashboardViews(true);
           }),

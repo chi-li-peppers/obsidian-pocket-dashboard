@@ -7,7 +7,7 @@ import {
   normalizePath,
   setIcon,
 } from "obsidian";
-import { t } from "../i18n";
+import { getLocale, t } from "../i18n";
 import type MobileDashboardPlugin from "../main";
 import {
   VIEW_TYPE_DASHBOARD,
@@ -16,7 +16,7 @@ import {
 } from "../types";
 import { createDebounce, type DebouncedFn } from "../utils/debounce";
 import { formatHeaderDate, getGreeting, getLocalDateKey } from "../utils/time";
-import { executeObsidianCommand } from "../utils/vault";
+import { computeCurrentStreak, executeObsidianCommand } from "../utils/vault";
 import type { WidgetContext } from "../widgets/DashboardWidget";
 
 interface MountedWidget {
@@ -31,6 +31,8 @@ export class DashboardView extends ItemView {
   private rootEl!: HTMLElement;
   private scrollEl!: HTMLElement;
   private widgetsHostEl!: HTMLElement;
+  private navHostEl!: HTMLElement;
+  private streakCountEl: HTMLElement | null = null;
   private mountedWidgets = new Map<string, MountedWidget>();
   private pendingEvents: VaultChangeEvent[] = [];
   private flushEventsDebounced: DebouncedFn<[]>;
@@ -76,9 +78,9 @@ export class DashboardView extends ItemView {
     this.rootEl = this.contentEl.createDiv({ cls: "omd-dashboard-root" });
     this.scrollEl = this.rootEl.createDiv({ cls: "omd-dashboard-scroll" });
     this.widgetsHostEl = this.scrollEl.createDiv({ cls: "omd-dashboard-inner" });
+    this.navHostEl = this.rootEl.createDiv({ cls: "omd-nav-host" });
 
     this.renderFullLayout();
-    this.renderThumbDock();
     this.registerResumeListeners();
 
     // Defer vault/metadataCache subscriptions until layout is ready to avoid cold-start storms
@@ -182,9 +184,7 @@ export class DashboardView extends ItemView {
     this.widgetsHostEl.empty();
     this.mountedWidgets.clear();
 
-    if (this.plugin.settings.showGreeting) {
-      this.renderHeader(this.widgetsHostEl);
-    }
+    this.renderHeader(this.widgetsHostEl);
 
     const widgetsStack = this.widgetsHostEl.createDiv({
       cls: "omd-widgets-stack",
@@ -213,22 +213,72 @@ export class DashboardView extends ItemView {
       this.mountedWidgets.set(widget.id, { id: widget.id, bodyEl });
       this.renderSingleWidget(widget.id);
     }
+
+    this.renderNavigationChrome();
   }
 
   private renderHeader(parent: HTMLElement): void {
-    const now = new Date();
-    const header = parent.createEl("header", { cls: "omd-header" });
-    header.createDiv({
-      cls: "omd-header-date",
-      text: formatHeaderDate(now),
+    const showGreeting = this.plugin.settings.showGreeting;
+    const showDock = this.plugin.settings.showBottomDock;
+    this.streakCountEl = null;
+    if (!showGreeting && showDock) return;
+
+    const header = parent.createEl("header", {
+      cls: showGreeting ? "omd-header" : "omd-header is-compact",
     });
 
-    const greeting = getGreeting(now);
-    const name = this.plugin.settings.greetingName.trim();
-    header.createEl("h1", {
-      cls: "omd-header-greeting",
-      text: name ? `${greeting}, ${name}` : greeting,
-    });
+    const leftCol = header.createDiv({ cls: "omd-header-left" });
+    if (showGreeting) {
+      const now = new Date();
+      leftCol.createDiv({
+        cls: "omd-header-date",
+        text: formatHeaderDate(now),
+      });
+
+      const greeting = getGreeting(now);
+      const name = this.plugin.settings.greetingName.trim();
+      leftCol.createEl("h1", {
+        cls: "omd-header-greeting",
+        text: name ? `${greeting}, ${name}` : greeting,
+      });
+    }
+
+    const rightCol = header.createDiv({ cls: "omd-header-right" });
+
+    if (showGreeting) {
+      const streak = computeCurrentStreak(this.app);
+      const streakPill = rightCol.createDiv({
+        cls: streak > 0 ? "omd-streak-pill is-active" : "omd-streak-pill",
+        attr: { "aria-label": t("heatmapAria") },
+      });
+      const flameIcon = streakPill.createSpan({ cls: "omd-streak-icon" });
+      setIcon(flameIcon, "flame");
+      const unit = getLocale() === "ru" ? "д" : "d";
+      this.streakCountEl = streakPill.createSpan({
+        cls: "omd-streak-val",
+        text: `${streak}${unit}`,
+      });
+    }
+
+    if (!showDock) {
+      const editBtn = rightCol.createEl("button", {
+        type: "button",
+        cls: "omd-header-edit-btn omd-touchable",
+        attr: { "aria-label": t("dockCustomize") },
+      });
+      setIcon(editBtn, "sliders-horizontal");
+      editBtn.addEventListener("click", () => {
+        this.plugin.openEditorSheet();
+      });
+    }
+  }
+
+  private refreshHeaderStreak(): void {
+    if (!this.streakCountEl || !this.streakCountEl.isConnected) return;
+    const streak = computeCurrentStreak(this.app);
+    const unit = getLocale() === "ru" ? "д" : "d";
+    this.streakCountEl.setText(`${streak}${unit}`);
+    this.streakCountEl.parentElement?.toggleClass("is-active", streak > 0);
   }
 
   private renderSingleWidget(widgetId: string): void {
@@ -266,8 +316,26 @@ export class DashboardView extends ItemView {
     }
   }
 
-  private renderThumbDock(): void {
-    const dock = this.rootEl.createEl("nav", {
+  private renderNavigationChrome(): void {
+    this.navHostEl.empty();
+    if (this.plugin.settings.showBottomDock) {
+      this.renderThumbDock(this.navHostEl);
+      return;
+    }
+
+    const fab = this.navHostEl.createEl("button", {
+      type: "button",
+      cls: "omd-fab omd-touchable",
+      attr: { "aria-label": t("dockCapture") },
+    });
+    setIcon(fab, "zap");
+    fab.addEventListener("click", () => {
+      this.triggerQuickCapture();
+    });
+  }
+
+  private renderThumbDock(parent: HTMLElement): void {
+    const dock = parent.createEl("nav", {
       cls: "omd-thumb-dock",
       attr: { "aria-label": t("dockAria") },
     });
@@ -453,6 +521,17 @@ export class DashboardView extends ItemView {
     this.pendingEvents = [];
 
     const isShown = this.containerEl.isShown();
+
+    if (
+      isShown &&
+      batch.some(
+        (e) =>
+          e.path.endsWith(".md") &&
+          (e.type === "create" || e.type === "modify" || e.type === "delete"),
+      )
+    ) {
+      this.refreshHeaderStreak();
+    }
 
     for (const state of this.plugin.settings.widgets) {
       if (!state.enabled) continue;

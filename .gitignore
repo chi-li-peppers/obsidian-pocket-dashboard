@@ -4,3 +4,5 @@ main.js
 .DS_Store
 AUDIT-*.md
 CODEBASE-DUMP.md
+design-concepts/
+design-playground.html

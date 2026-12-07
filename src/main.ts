@@ -128,10 +128,10 @@ export default class MobileDashboardPlugin extends Plugin {
   }
 
   private registerWidgets(): void {
-    this.registry.register(new QuickCaptureWidget());
     this.registry.register(new BentoQuickLaunchWidget());
     this.registry.register(new ContinueWritingWidget());
     this.registry.register(new InteractiveTasksWidget());
+    this.registry.register(new QuickCaptureWidget());
     this.registry.register(new ActivityHeatmapWidget());
   }
 

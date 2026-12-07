@@ -206,6 +206,16 @@ export class DashboardEditorSheet {
       },
     );
 
+    this.renderGeneralToggle(
+      generalCard,
+      t("settingShowBottomDock"),
+      this.plugin.settings.showBottomDock,
+      (val) => {
+        this.plugin.settings.showBottomDock = val;
+        this.commit(true);
+      },
+    );
+
     body.scrollTop = prevScrollTop;
   }
 
