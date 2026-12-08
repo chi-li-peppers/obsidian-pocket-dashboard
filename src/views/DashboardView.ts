@@ -76,6 +76,7 @@ export class DashboardView extends ItemView {
     }
 
     this.rootEl = this.contentEl.createDiv({ cls: "omd-dashboard-root" });
+    this.applyThemePreset();
     this.scrollEl = this.rootEl.createDiv({ cls: "omd-dashboard-scroll" });
     this.widgetsHostEl = this.scrollEl.createDiv({ cls: "omd-dashboard-inner" });
     this.navHostEl = this.rootEl.createDiv({ cls: "omd-nav-host" });
@@ -177,7 +178,16 @@ export class DashboardView extends ItemView {
     this.checkDateOrTimeRollover();
   }
 
+  applyThemePreset(): void {
+    if (!this.rootEl) return;
+    this.rootEl.setAttr(
+      "data-omd-theme",
+      this.plugin.settings.themePreset || "apple-native",
+    );
+  }
+
   private renderFullLayout(): void {
+    this.applyThemePreset();
     this.lastRenderedDateKey = getLocalDateKey(new Date());
     this.fullRefreshDirty = false;
     this.dirtyWidgets.clear();

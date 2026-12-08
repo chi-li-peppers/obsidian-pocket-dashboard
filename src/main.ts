@@ -219,6 +219,15 @@ export default class MobileDashboardPlugin extends Plugin {
     }
   }
 
+  applyDashboardTheme(): void {
+    const leaves = this.app.workspace.getLeavesOfType(VIEW_TYPE_DASHBOARD);
+    for (const leaf of leaves) {
+      if (leaf.view instanceof DashboardView) {
+        leaf.view.applyThemePreset();
+      }
+    }
+  }
+
   openEditorSheet(): void {
     this.activeEditorSheet?.close();
     const sheet = new DashboardEditorSheet(this, () => {

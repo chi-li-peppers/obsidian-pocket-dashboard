@@ -250,6 +250,7 @@ test("mergeSettings sanitizes corrupt/out-of-range data.json safely", () => {
     {
       openOnStartup: "yes",
       replaceNewTab: null,
+      themePreset: "non-existent-theme",
       greetingName: 12345,
       widgets: [
         { id: "quick-capture", enabled: "nope", config: { targetMode: "invalid", entryFormat: "bad", inboxPath: 42 } },
@@ -263,6 +264,7 @@ test("mergeSettings sanitizes corrupt/out-of-range data.json safely", () => {
   );
 
   assert.equal(merged.openOnStartup, false);
+  assert.equal(merged.themePreset, "apple-native");
   assert.equal(merged.greetingName, "");
   assert.equal(merged.widgets[0].config.targetMode, "inbox");
   assert.equal(merged.widgets[0].config.entryFormat, "timestamp");

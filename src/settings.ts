@@ -8,6 +8,7 @@ import type {
   BentoTileActionType,
   ContinueWritingConfig,
   DashboardSettings,
+  DashboardThemePreset,
   InteractiveTasksConfig,
   QuickCaptureConfig,
   QuickCaptureEntryFormat,
@@ -153,6 +154,15 @@ function sanitizeWidgetConfig(
   }
 }
 
+const VALID_THEME_PRESETS: readonly DashboardThemePreset[] = [
+  "apple-native",
+  "linear-minimal",
+  "liquid-glass",
+  "swiss-grid",
+  "warm-editorial",
+  "zero-chrome",
+];
+
 const DEFAULT_DISABLED_WIDGETS = new Set<string>([
   "quick-capture",
   "activity-heatmap",
@@ -172,6 +182,7 @@ export function buildDefaultSettings(
     replaceNewTab: false,
     showGreeting: true,
     showBottomDock: false,
+    themePreset: "apple-native",
     greetingName: "",
     widgets,
   };
@@ -189,6 +200,11 @@ export function mergeSettings(
     replaceNewTab: asBoolean(saved.replaceNewTab, defaults.replaceNewTab),
     showGreeting: asBoolean(saved.showGreeting, defaults.showGreeting),
     showBottomDock: asBoolean(saved.showBottomDock, defaults.showBottomDock),
+    themePreset: asEnum(
+      saved.themePreset,
+      VALID_THEME_PRESETS,
+      defaults.themePreset,
+    ),
     greetingName: asString(saved.greetingName, defaults.greetingName),
     widgets: [],
   };
@@ -287,6 +303,25 @@ export class DashboardSettingTab extends PluginSettingTab {
           .setValue(this.plugin.settings.showGreeting)
           .onChange((value) => {
             this.plugin.settings.showGreeting = value;
+            this.plugin.requestSaveSettings();
+            this.plugin.refreshDashboardViews(true);
+          }),
+      );
+
+    new Setting(containerEl)
+      .setName(t("settingThemePreset"))
+      .setDesc(t("settingThemePresetDesc"))
+      .addDropdown((dropdown) =>
+        dropdown
+          .addOption("apple-native", t("themeAppleNative"))
+          .addOption("linear-minimal", t("themeLinearMinimal"))
+          .addOption("liquid-glass", t("themeLiquidGlass"))
+          .addOption("swiss-grid", t("themeSwissGrid"))
+          .addOption("warm-editorial", t("themeWarmEditorial"))
+          .addOption("zero-chrome", t("themeZeroChrome"))
+          .setValue(this.plugin.settings.themePreset)
+          .onChange((value) => {
+            this.plugin.settings.themePreset = value as DashboardThemePreset;
             this.plugin.requestSaveSettings();
             this.plugin.refreshDashboardViews(true);
           }),

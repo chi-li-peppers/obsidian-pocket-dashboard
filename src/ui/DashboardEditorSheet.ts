@@ -7,6 +7,7 @@ import type {
   BentoTile,
   BentoTileActionType,
   ContinueWritingConfig,
+  DashboardThemePreset,
   InteractiveTasksConfig,
   QuickCaptureConfig,
   QuickCaptureEntryFormat,
@@ -167,11 +168,33 @@ export class DashboardEditorSheet {
       }
     });
 
-    // 2. General dashboard toggles
+    // 2. General dashboard toggles & visual style
     body.createDiv({
       cls: "omd-sheet-section-label",
       text: t("editorSectionBehavior"),
     });
+    const styleCard = body.createDiv({
+      cls: "omd-editor-card omd-editor-style-card",
+    });
+    this.addSelectField<DashboardThemePreset>(
+      styleCard,
+      t("settingThemePreset"),
+      this.plugin.settings.themePreset,
+      [
+        { value: "apple-native", label: t("themeAppleNative") },
+        { value: "linear-minimal", label: t("themeLinearMinimal") },
+        { value: "liquid-glass", label: t("themeLiquidGlass") },
+        { value: "swiss-grid", label: t("themeSwissGrid") },
+        { value: "warm-editorial", label: t("themeWarmEditorial") },
+        { value: "zero-chrome", label: t("themeZeroChrome") },
+      ],
+      (val) => {
+        this.plugin.settings.themePreset = val;
+        this.plugin.requestSaveSettings();
+        this.plugin.applyDashboardTheme();
+      },
+    );
+
     const generalCard = body.createDiv({
       cls: "omd-editor-card omd-editor-general",
     });

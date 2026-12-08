@@ -59,11 +59,20 @@ export interface WidgetInstanceState<TConfig = Record<string, unknown>> {
   config: TConfig;
 }
 
+export type DashboardThemePreset =
+  | "apple-native"
+  | "linear-minimal"
+  | "liquid-glass"
+  | "swiss-grid"
+  | "warm-editorial"
+  | "zero-chrome";
+
 export interface DashboardSettings {
   openOnStartup: boolean;
   replaceNewTab: boolean;
   showGreeting: boolean;
   showBottomDock: boolean;
+  themePreset: DashboardThemePreset;
   greetingName: string;
   widgets: WidgetInstanceState[];
 }
